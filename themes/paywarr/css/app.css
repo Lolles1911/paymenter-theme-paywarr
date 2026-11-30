@@ -9,6 +9,8 @@
 
 .paywarr-home {
     padding-block: clamp(1.25rem, 4vw, 3.25rem) 4rem;
+    color: #f8f5ff;
+    background: #100d18;
 }
 
 .paywarr-hero {
@@ -19,10 +21,10 @@
     min-height: 29rem;
     overflow: hidden;
     padding: clamp(2rem, 6vw, 5.5rem);
-    border: 1px solid #303e74;
+    border: 1px solid #49364f;
     border-radius: clamp(1.25rem, 3vw, 2.25rem);
     color: #f7f8ff;
-    background: radial-gradient(ellipse at 85% 40%, #253e96 0%, #161f49 43%, #11162d 75%);
+    background: radial-gradient(ellipse at 82% 58%, #592b50, #23162e 51%, #16101f 79%);
 }
 
 .paywarr-hero-copy {
@@ -41,8 +43,7 @@
     font-weight: 720;
 }
 
-.paywarr-brand-mark,
-.paywarr-waffle {
+.paywarr-brand-mark {
     background: url("./wafflehub-mark.svg") center / contain no-repeat;
 }
 
@@ -64,13 +65,13 @@
 
 .paywarr-hero h1 span {
     display: block;
-    color: #cefc85;
+    color: #ffce81;
 }
 
 .paywarr-intro {
     max-width: 34ch;
     margin-block: 1.4rem 1.75rem;
-    color: #d5deff;
+    color: #e2d5e8;
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     line-height: 1.6;
 }
@@ -88,12 +89,12 @@
 }
 
 .paywarr-cta {
-    background: #cefc85;
+    background: #ffce81;
     color: #151e14;
 }
 
 .paywarr-cta:hover {
-    background: #e3ffb8;
+    background: #ffe2b5;
 }
 
 .paywarr-cta:focus-visible,
@@ -103,68 +104,63 @@
 }
 
 .paywarr-cta:focus-visible {
-    outline-color: #cefc85;
+    outline-color: #ffce81;
 }
 
 .paywarr-art {
     position: absolute;
-    inset-inline-end: 1%;
-    top: 50%;
-    translate: 0 -50%;
-    width: min(47%, 36rem);
-    aspect-ratio: 1;
+    inset: 0 0 0 auto;
+    width: 54%;
     pointer-events: none;
 }
 
-.paywarr-waffle,
-.paywarr-orbit {
+.paywarr-feature-posters {
     position: absolute;
+    inset: 13% 5% 14% 1%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 3%;
+    transform: rotate(-8deg);
 }
 
-.paywarr-waffle-main {
-    inset: 22%;
-    rotate: -14deg;
-    filter: drop-shadow(0 1rem 1.5rem #080d2c) drop-shadow(0 0 2rem #ffad4540);
-    animation: paywarr-float 2.2s ease-in-out 2 alternate both;
+.paywarr-feature {
+    aspect-ratio: 3 / 4;
+    border: 1px solid #ffffff38;
+    border-radius: .9rem;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 1.2rem 2.5rem #0c081db0;
 }
 
-.paywarr-waffle-small {
-    inset-block-start: 18%;
-    inset-inline-end: 15%;
-    width: 11%;
-    aspect-ratio: 1;
-    rotate: 18deg;
-    opacity: .7;
+.paywarr-feature-space {
+    background-image: url("./posters/astronaut.webp");
+    opacity: .62;
 }
 
-.paywarr-orbit {
-    inset: 12%;
-    border: 1px solid #a6b9fe80;
-    border-radius: 50%;
-    transform: rotate(-28deg) scaleY(.48);
+.paywarr-feature-cinema {
+    background-image: url("./posters/cinema.webp");
+    translate: 0 -16%;
+    opacity: .8;
 }
 
-.paywarr-orbit-outer {
-    inset: 1%;
-    border-color: #99adfb55;
-    rotate: 24deg;
+.paywarr-feature-hero {
+    background-image: url("./posters/superhero.webp");
+    translate: 0 -24%;
+    opacity: .69;
 }
 
-.paywarr-orbit-inner::after {
-    content: "";
+.paywarr-mascot {
     position: absolute;
-    top: 49%;
-    right: -.28rem;
-    width: .56rem;
-    height: .9rem;
-    border-radius: 50%;
-    background: #d6ff9e;
-    box-shadow: 0 0 1rem #d6ff9e;
+    inset: 20% 8% 1% 17%;
+    background: url("./waffle-mascot.webp") center bottom / contain no-repeat;
+    filter: drop-shadow(0 1.35rem 1rem #12081aa8);
+    animation: paywarr-mascot-hop 1s ease-in-out 2;
 }
 
-@keyframes paywarr-float {
-    from { translate: 0 -3%; }
-    to { translate: 0 3%; }
+@keyframes paywarr-mascot-hop {
+    0%, 100% { translate: 0 0; }
+    45% { translate: 0 -.65rem; }
 }
 
 .paywarr-services {
@@ -191,9 +187,9 @@
     align-items: stretch;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid hsl(var(--color-neutral));
+    border: 1px solid #44334d;
     border-radius: 1.15rem;
-    background: hsl(var(--color-background-secondary));
+    background: #21182b;
     transition: translate .2s ease, box-shadow .2s ease;
 }
 
@@ -212,6 +208,25 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+}
+
+.paywarr-cover-art {
+    background: url("./posters/cowboy.webp") center 42% / cover no-repeat;
+}
+
+.paywarr-cover-detective {
+    background-image: url("./posters/detective.webp");
+}
+
+.paywarr-services .text-muted {
+    color: #e2d5e8;
+}
+
+.paywarr-card-copy .prose {
+    --tw-prose-body: #e2d5e8;
+    --tw-prose-headings: #f8f5ff;
+    --tw-prose-links: #ffce81;
+    --tw-prose-bold: #f8f5ff;
 }
 
 .paywarr-card-compact .paywarr-cover {
@@ -238,8 +253,8 @@
 
 .paywarr-card-link {
     margin-top: auto;
-    background: hsl(var(--color-primary));
-    color: white;
+    background: #ffce81;
+    color: #241827;
 }
 
 .paywarr-card-link:hover {
@@ -247,33 +262,41 @@
 }
 
 @media (max-width: 50rem) {
+    .paywarr-hero {
+        min-height: 0;
+        padding-block-end: 0;
+    }
+
     .paywarr-art {
-        inset-inline-end: -10%;
-        width: 49%;
-        opacity: .4;
+        position: relative;
+        width: 100%;
+        height: clamp(13rem, 55vw, 24rem);
+        margin-block-start: 1rem;
+    }
+
+    .paywarr-feature-posters {
+        inset: 16% 7% 17%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-items: center;
+    }
+
+    .paywarr-feature {
+        width: min(100%, 9rem);
+    }
+
+    .paywarr-mascot {
+        inset: 8% 11% 0;
     }
 }
 
 @media (max-width: 35rem) {
-    .paywarr-hero {
-        min-height: 24rem;
-    }
-
     .paywarr-hero h1 {
-        font-size: clamp(1.65rem, 7.6vw, 2.65rem);
-    }
-
-    .paywarr-art {
-        top: auto;
-        bottom: -15%;
-        translate: 0 0;
-        width: 65%;
-        opacity: .28;
+        font-size: clamp(2rem, 9vw, 3rem);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .paywarr-waffle-main {
+    .paywarr-mascot {
         animation: none;
     }
 

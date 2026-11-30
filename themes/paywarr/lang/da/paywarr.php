@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'title' => 'Dine abonnementer',
-    'accent' => 'samlet ét sted.',
-    'description' => 'Se de tilgængelige tjenester, og administrér dine abonnementer fra din konto.',
-    'browse' => 'Se tjenester',
-    'catalog' => 'Tilgængelige tjenester',
+    'title' => 'Klar til',
+    'accent' => 'filmaften?',
+    'description' => 'Find dit streamingabonnement hos WaffleHub, og administrér det fra din konto.',
+    'browse' => 'Se abonnementer',
+    'catalog' => 'Streamingabonnementer',
     'connect' => 'Forbind Discord',
     'login' => 'Log ind for at få adgang',
     'empty' => 'Der er ingen tilgængelige tjenester lige nu.',
