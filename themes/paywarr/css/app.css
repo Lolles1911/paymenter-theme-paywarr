@@ -7,24 +7,39 @@
     --font-sans: system-ui, sans-serif;
 }
 
-.paywarr-home {
-    padding-block: clamp(1.25rem, 4vw, 3.25rem) 4rem;
+.paywarr-home,
+main:has(.paywarr-home) {
     color: #f8f5ff;
     background: #100d18;
 }
 
+main:has(.paywarr-home) ~ div > footer {
+    margin-block-start: 0;
+}
+
+.paywarr-home > .container,
+.paywarr-hero > .container {
+    max-width: 100rem;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
 .paywarr-hero {
+    overflow: hidden;
+    border-block-end: 1px solid #44334d;
+    background: radial-gradient(ellipse at 77% 75%, #592b50, #23162e 48%, #16101f 80%);
+}
+
+.paywarr-hero-layout {
     position: relative;
     isolation: isolate;
     display: grid;
     align-items: center;
-    min-height: 29rem;
-    overflow: hidden;
-    padding: clamp(2rem, 6vw, 5.5rem);
-    border: 1px solid #49364f;
-    border-radius: clamp(1.25rem, 3vw, 2.25rem);
-    color: #f7f8ff;
-    background: radial-gradient(ellipse at 82% 58%, #592b50, #23162e 51%, #16101f 79%);
+    min-height: clamp(29rem, 39vw, 38rem);
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.paywarr-catalog {
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .paywarr-hero-copy {
@@ -109,7 +124,8 @@
 
 .paywarr-art {
     position: absolute;
-    inset: 0 0 0 auto;
+    inset-block: 0;
+    inset-inline-end: 3%;
     width: 54%;
     pointer-events: none;
 }
@@ -164,20 +180,20 @@
 }
 
 .paywarr-services {
-    margin-block-start: clamp(2rem, 5vw, 4rem);
     scroll-margin-top: 6rem;
 }
 
 .paywarr-services h2 {
     margin-block-end: 1.2rem;
-    font-size: clamp(1.55rem, 3vw, 2.25rem);
+    font-size: clamp(1.25rem, 4.5vw, 2.25rem);
+    overflow-wrap: anywhere;
     font-weight: 750;
     letter-spacing: -.035em;
 }
 
 .paywarr-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 1rem;
 }
 
@@ -261,14 +277,60 @@
     text-decoration: underline;
 }
 
+.paywarr-card:only-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    padding: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.paywarr-card:only-child .paywarr-cover {
+    flex: 0 0 auto;
+    width: clamp(3.25rem, 14vw, 7rem);
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: .75rem;
+}
+
+.paywarr-card-compact:only-child .paywarr-cover {
+    width: 3.5rem;
+}
+
+.paywarr-card:only-child .paywarr-card-copy {
+    min-width: 0;
+    padding: 0;
+}
+
+@media (min-width: 40rem) {
+    .paywarr-card:only-child .paywarr-card-copy {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 1.5rem;
+        row-gap: .35rem;
+    }
+
+    .paywarr-card:only-child .paywarr-card-link {
+        grid-area: 1 / 2 / span 2;
+        align-self: center;
+        margin: 0;
+    }
+
+    .paywarr-card:only-child .paywarr-card-copy .prose {
+        grid-column: 1;
+    }
+}
+
 @media (max-width: 50rem) {
-    .paywarr-hero {
+    .paywarr-hero-layout {
         min-height: 0;
         padding-block-end: 0;
     }
 
     .paywarr-art {
         position: relative;
+        inset-inline-end: auto;
         width: 100%;
         height: clamp(13rem, 55vw, 24rem);
         margin-block-start: 1rem;

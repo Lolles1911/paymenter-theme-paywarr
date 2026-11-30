@@ -3,8 +3,8 @@
     $shopLocked = app()->bound('wizarr.shopLocked') && app('wizarr.shopLocked');
 @endphp
 <div class="paywarr-home">
-    <div class="container">
-        <section class="paywarr-hero" aria-labelledby="paywarr-title">
+    <section class="paywarr-hero" aria-labelledby="paywarr-title">
+        <div class="container paywarr-hero-layout">
             <div class="paywarr-hero-copy">
                 <div class="paywarr-brand">
                     <span class="paywarr-brand-mark" aria-hidden="true"></span>
@@ -41,8 +41,10 @@
                 </div>
                 <div class="paywarr-mascot"></div>
             </div>
-        </section>
+        </div>
+    </section>
 
+    <div class="container paywarr-catalog">
         @unless ($shopLocked)
             <section id="paywarr-services" class="paywarr-services" aria-labelledby="paywarr-services-title">
                 <h2 id="paywarr-services-title" tabindex="-1">{{ __('paywarr::paywarr.catalog') }}</h2>
@@ -51,10 +53,9 @@
                         <article @class(['paywarr-card', 'paywarr-card-compact' => theme('small_images', false)])>
                             @if ($category->image)
                                 <img class="paywarr-cover" src="{{ Storage::url($category->image) }}" alt="" loading="lazy" decoding="async">
-                            @endif
-                            @unless ($category->image)
+                            @else
                                 <div @class(['paywarr-cover', 'paywarr-cover-art', 'paywarr-cover-detective' => $loop->even]) aria-hidden="true"></div>
-                            @endunless
+                            @endif
                             <div class="paywarr-card-copy">
                                 <h3>{{ $category->name }}</h3>
                                 @if (theme('show_category_description', true) && $category->description)
