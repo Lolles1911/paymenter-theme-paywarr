@@ -1,0 +1,252 @@
+@import "../../default/css/app.css";
+
+@source "../views";
+@source "../../default/views";
+
+@theme {
+    --font-sans: system-ui, sans-serif;
+}
+
+.paywarr-home {
+    padding-block: clamp(1.25rem, 4vw, 3.25rem) 4rem;
+}
+
+.paywarr-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 29rem;
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 5.5rem);
+    border: 1px solid #303e74;
+    border-radius: clamp(1.25rem, 3vw, 2.25rem);
+    color: #f7f8ff;
+    background: radial-gradient(ellipse at 85% 40%, #253e96 0%, #161f49 43%, #11162d 75%);
+}
+
+.paywarr-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 38rem;
+}
+
+.paywarr-hero h1 {
+    margin: 0;
+    font-size: clamp(2.65rem, 5.9vw, 5rem);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+}
+
+.paywarr-hero h1 span {
+    display: block;
+    color: #cefc85;
+}
+
+.paywarr-intro {
+    max-width: 34ch;
+    margin-block: 1.4rem 1.75rem;
+    color: #d5deff;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+}
+
+.paywarr-cta,
+.paywarr-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 2.75rem;
+    border-radius: .75rem;
+    padding: .65rem 1rem;
+    font-weight: 700;
+}
+
+.paywarr-cta {
+    background: #cefc85;
+    color: #151e14;
+}
+
+.paywarr-cta:hover {
+    background: #e3ffb8;
+}
+
+.paywarr-cta:focus-visible,
+.paywarr-card-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.paywarr-cta:focus-visible {
+    outline-color: #cefc85;
+}
+
+.paywarr-art {
+    position: absolute;
+    inset-inline-end: 1%;
+    top: 50%;
+    translate: 0 -50%;
+    width: min(47%, 36rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+}
+
+.paywarr-core,
+.paywarr-orbit {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.paywarr-core {
+    inset: 23%;
+    background: radial-gradient(circle at 32% 26%, #e3ffbd, #a8e49d 12%, #5d7cdf 36%, #293b92 56%, #151b44 77%);
+    box-shadow: inset -1rem -1rem 2.5rem #101436, 0 0 5rem #789cff55;
+    animation: paywarr-float 2.2s ease-in-out 2 alternate both;
+}
+
+.paywarr-orbit {
+    inset: 12%;
+    border: 1px solid #a6b9fe80;
+    transform: rotate(-28deg) scaleY(.48);
+}
+
+.paywarr-orbit-outer {
+    inset: 1%;
+    border-color: #99adfb55;
+    rotate: 24deg;
+}
+
+.paywarr-orbit-inner::after {
+    content: "";
+    position: absolute;
+    top: 49%;
+    right: -.28rem;
+    width: .56rem;
+    height: .9rem;
+    border-radius: 50%;
+    background: #d6ff9e;
+    box-shadow: 0 0 1rem #d6ff9e;
+}
+
+@keyframes paywarr-float {
+    from { translate: 0 -3%; }
+    to { translate: 0 3%; }
+}
+
+.paywarr-services {
+    margin-block-start: clamp(2rem, 5vw, 4rem);
+    scroll-margin-top: 6rem;
+}
+
+.paywarr-services h2 {
+    margin-block-end: 1.2rem;
+    font-size: clamp(1.55rem, 3vw, 2.25rem);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.paywarr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.paywarr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid hsl(var(--color-neutral));
+    border-radius: 1.15rem;
+    background: hsl(var(--color-background-secondary));
+    transition: translate .2s ease, box-shadow .2s ease;
+}
+
+.paywarr-card:focus-within {
+    box-shadow: 0 .7rem 1.8rem -1.1rem hsl(var(--color-primary));
+}
+
+@media (hover: hover) {
+    .paywarr-card:hover {
+        translate: 0 -.25rem;
+        box-shadow: 0 .7rem 1.8rem -1.1rem hsl(var(--color-primary));
+    }
+}
+
+.paywarr-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.paywarr-card-compact .paywarr-cover {
+    width: 3.5rem;
+    aspect-ratio: 1;
+    margin: 1.25rem 1.25rem 0;
+    border-radius: .7rem;
+}
+
+.paywarr-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.paywarr-card h3 {
+    font-size: 1.2rem;
+    font-weight: 720;
+}
+
+.paywarr-card-link {
+    margin-top: auto;
+    background: hsl(var(--color-primary));
+    color: white;
+}
+
+.paywarr-card-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 50rem) {
+    .paywarr-art {
+        inset-inline-end: -10%;
+        width: 49%;
+        opacity: .4;
+    }
+}
+
+@media (max-width: 35rem) {
+    .paywarr-hero {
+        min-height: 24rem;
+    }
+
+    .paywarr-art {
+        top: auto;
+        bottom: -15%;
+        translate: 0 0;
+        width: 65%;
+        opacity: .28;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paywarr-core {
+        animation: none;
+    }
+
+    .paywarr-card {
+        transition: none;
+    }
+
+    .paywarr-card:hover {
+        translate: none;
+    }
+}
