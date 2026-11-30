@@ -38,6 +38,7 @@
     line-height: 1.04;
     letter-spacing: -.065em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 .paywarr-hero h1 span {
@@ -226,6 +227,10 @@
 @media (max-width: 35rem) {
     .paywarr-hero {
         min-height: 24rem;
+    }
+
+    .paywarr-hero h1 {
+        font-size: clamp(1.65rem, 7.6vw, 2.65rem);
     }
 
     .paywarr-art {
