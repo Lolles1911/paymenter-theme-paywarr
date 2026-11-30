@@ -1,0 +1,181 @@
+.paywarr-site {
+    --paywarr-gutter: clamp(1.125rem, 4vw, 4rem);
+    background-image: radial-gradient(ellipse at 80% 5%, #eab86a26, transparent 43rem);
+}
+
+.paywarr-site.dark {
+    background-image: radial-gradient(ellipse at 80% 5%, #67284d44, transparent 49rem);
+}
+
+.paywarr-site > nav {
+    background-color: hsl(var(--color-background-secondary) / .96);
+    box-shadow: 0 .4rem 1.4rem #160b1812;
+}
+
+.paywarr-site > nav .container,
+.paywarr-footer footer .container,
+.paywarr-page > .container {
+    max-width: 94rem;
+    padding-inline: var(--paywarr-gutter);
+}
+
+.paywarr-logo {
+    display: inline-block;
+    flex: none;
+    aspect-ratio: 1;
+    background: url("./wafflehub-mark.svg") center / contain no-repeat;
+}
+
+.paywarr-footer footer {
+    margin-block-start: 0;
+}
+
+.paywarr-footer footer > .container {
+    margin-block: clamp(1rem, 3vw, 2rem);
+}
+
+.paywarr-site :where(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid hsl(var(--color-primary));
+    outline-offset: 3px;
+}
+
+.paywarr-site.dark .bg-primary.text-white {
+    color: #261a1f;
+    background-color: #ffce81;
+}
+
+.paywarr-site.dark :where(button, a).bg-primary.text-white:hover {
+    background-color: #ffe2b5;
+}
+
+.paywarr-page:not(.paywarr-page-home) {
+    padding-block: clamp(1.75rem, 4vw, 3.75rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.paywarr-page > .container {
+    margin-block-start: 0;
+}
+
+.paywarr-page :where(h1, h2) {
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.paywarr-page :where(.card) {
+    border-radius: 1rem;
+}
+
+.paywarr-page-auth {
+    padding-inline: var(--paywarr-gutter);
+}
+
+.paywarr-page-auth > :is(form, section, div) {
+    width: min(100%, 39rem);
+    max-width: none;
+    margin: 0 auto;
+}
+
+.paywarr-page-auth > :is(form, div) {
+    padding: clamp(1.4rem, 4vw, 3rem);
+    border: 1px solid hsl(var(--color-neutral));
+    border-radius: 1.25rem;
+    background: hsl(var(--color-background-secondary));
+    box-shadow: 0 1.2rem 3rem #1b101619;
+}
+
+.paywarr-page-auth > form > :first-child {
+    margin-block: 0 1.5rem;
+}
+
+.paywarr-page-auth > form .paywarr-logo {
+    height: 3.25rem;
+}
+
+.paywarr-store-layout {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.paywarr-store-heading {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid hsl(var(--color-neutral));
+    border-radius: 1rem;
+    background: hsl(var(--color-background-secondary));
+}
+
+.paywarr-store-heading h1 {
+    margin-block-end: .45rem;
+}
+
+.paywarr-store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 22rem));
+    gap: 1rem;
+}
+
+.paywarr-product {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    border-radius: 1rem;
+    box-shadow: 0 .6rem 1.75rem #1b101615;
+    overflow-wrap: anywhere;
+}
+
+.paywarr-product-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block-end: .65rem;
+    object-fit: cover;
+}
+
+.paywarr-page-order .col-span-1.bg-background-secondary {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid hsl(var(--color-neutral));
+    border-radius: 1rem;
+    box-shadow: 0 .7rem 1.9rem #1b101616;
+}
+
+.paywarr-page-product > .container > div:first-child {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid hsl(var(--color-neutral));
+    border-radius: 1.25rem;
+    background: hsl(var(--color-background-secondary));
+}
+
+.paywarr-page-account > .container {
+    max-width: 82rem;
+}
+
+.paywarr-site #main-aside {
+    background-color: hsl(var(--color-background-secondary));
+}
+
+@media (min-width: 54rem) {
+    .paywarr-store-layout {
+        grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .paywarr-page-auth {
+        display: grid;
+        grid-template-columns: minmax(16rem, 27rem) minmax(0, 39rem);
+        justify-content: center;
+        align-content: start;
+        gap: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .paywarr-page-auth::before {
+        content: "";
+        min-height: 27rem;
+        border-radius: 1.25rem;
+        border: 1px solid #49364f;
+        background:
+            url("./waffle-mascot.webp") center / 82% auto no-repeat,
+            radial-gradient(ellipse at 60% 77%, #613654, #21162c 72%);
+    }
+
+    .paywarr-page-order .col-span-1.bg-background-secondary {
+        align-self: start;
+    }
+}

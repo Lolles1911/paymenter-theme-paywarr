@@ -17,3 +17,5 @@ Bygget kræver Paymenters Composer-afhængigheder, fordi standardtemaets JavaScr
 Vælg **paywarr** under **Admin → Settings → Theme**. Hvis du vil skifte tilbage, vælger du **wafflehub** i samme menu. Paywarrs build ender i `public/paywarr/`.
 
 Forsiden bruger kategorierne fra Paymenter. Titel og standardbeskrivelse findes på dansk og engelsk i `themes/paywarr/lang/`. **Home Page Text** under temaindstillingerne kan bruges til at tilføje din egen introduktion.
+
+Kundesiderne deler WaffleHubs navigation, footer, farver og knapper. Login og registrering har et særskilt layout med vaffelmaskotten, og butikken, kurven og kundepanelet bruger samme visuelle udtryk. Temaet bygger videre på Paymenters standardvisninger for konto, fakturaer og support.

@@ -1,4 +1,5 @@
 @import "../../default/css/app.css";
+@import "./site.css";
 
 @source "../views";
 @source "../../default/views";
@@ -8,13 +9,9 @@
 }
 
 .paywarr-home,
-main:has(.paywarr-home) {
+.paywarr-page-home {
     color: #f8f5ff;
     background: #100d18;
-}
-
-main:has(.paywarr-home) ~ div > footer {
-    margin-block-start: 0;
 }
 
 .paywarr-home > .container,
