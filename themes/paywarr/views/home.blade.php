@@ -15,7 +15,7 @@
                     <span>{{ __('paywarr::paywarr.accent') }}</span>
                 </h1>
                 @if ($intro = theme('home_page_text'))
-                    <div class="prose prose-invert paywarr-intro">
+                    <div class="prose dark:prose-invert paywarr-intro">
                         {!! Str::markdown($intro, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
                     </div>
                 @else
@@ -34,12 +34,9 @@
             </div>
 
             <div class="paywarr-art" aria-hidden="true">
-                <div class="paywarr-feature-posters">
-                    <div class="paywarr-feature paywarr-feature-space"></div>
-                    <div class="paywarr-feature paywarr-feature-cinema"></div>
-                    <div class="paywarr-feature paywarr-feature-hero"></div>
+                <div class="paywarr-art-ticket">
+                    <div class="paywarr-mascot"></div>
                 </div>
-                <div class="paywarr-mascot"></div>
             </div>
         </div>
     </section>
@@ -54,7 +51,7 @@
                             @if ($category->image)
                                 <img class="paywarr-cover" src="{{ Storage::url($category->image) }}" alt="" loading="lazy" decoding="async">
                             @else
-                                <div @class(['paywarr-cover', 'paywarr-cover-art', 'paywarr-cover-detective' => $loop->even]) aria-hidden="true"></div>
+                                <div class="paywarr-cover paywarr-cover-art" aria-hidden="true"><x-ri-play-fill class="size-7" /></div>
                             @endif
                             <div class="paywarr-card-copy">
                                 <h3>{{ $category->name }}</h3>
