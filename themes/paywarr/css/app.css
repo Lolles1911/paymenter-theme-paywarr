@@ -31,6 +31,27 @@
     max-width: 38rem;
 }
 
+.paywarr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-block-end: 1.2rem;
+    color: #fff1d2;
+    font-size: .95rem;
+    font-weight: 720;
+}
+
+.paywarr-brand-mark,
+.paywarr-waffle {
+    background: url("./wafflehub-mark.svg") center / contain no-repeat;
+}
+
+.paywarr-brand-mark {
+    flex: 0 0 1.65rem;
+    width: 1.65rem;
+    aspect-ratio: 1;
+}
+
 .paywarr-hero h1 {
     margin: 0;
     font-size: clamp(2.65rem, 5.9vw, 5rem);
@@ -95,22 +116,31 @@
     pointer-events: none;
 }
 
-.paywarr-core,
+.paywarr-waffle,
 .paywarr-orbit {
     position: absolute;
-    border-radius: 50%;
 }
 
-.paywarr-core {
-    inset: 23%;
-    background: radial-gradient(circle at 32% 26%, #e3ffbd, #a8e49d 12%, #5d7cdf 36%, #293b92 56%, #151b44 77%);
-    box-shadow: inset -1rem -1rem 2.5rem #101436, 0 0 5rem #789cff55;
+.paywarr-waffle-main {
+    inset: 22%;
+    rotate: -14deg;
+    filter: drop-shadow(0 1rem 1.5rem #080d2c) drop-shadow(0 0 2rem #ffad4540);
     animation: paywarr-float 2.2s ease-in-out 2 alternate both;
+}
+
+.paywarr-waffle-small {
+    inset-block-start: 18%;
+    inset-inline-end: 15%;
+    width: 11%;
+    aspect-ratio: 1;
+    rotate: 18deg;
+    opacity: .7;
 }
 
 .paywarr-orbit {
     inset: 12%;
     border: 1px solid #a6b9fe80;
+    border-radius: 50%;
     transform: rotate(-28deg) scaleY(.48);
 }
 
@@ -243,7 +273,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .paywarr-core {
+    .paywarr-waffle-main {
         animation: none;
     }
 

@@ -5,6 +5,10 @@
 <div class="paywarr-home container">
     <section class="paywarr-hero" aria-labelledby="paywarr-title">
         <div class="paywarr-hero-copy">
+            <div class="paywarr-brand">
+                <span class="paywarr-brand-mark" aria-hidden="true"></span>
+                {{ config('app.name', 'WaffleHub') }}
+            </div>
             <h1 id="paywarr-title">
                 {{ __('paywarr::paywarr.title') }}
                 <span>{{ __('paywarr::paywarr.accent') }}</span>
@@ -31,7 +35,8 @@
         <div class="paywarr-art" aria-hidden="true">
             <div class="paywarr-orbit paywarr-orbit-outer"></div>
             <div class="paywarr-orbit paywarr-orbit-inner"></div>
-            <div class="paywarr-core"></div>
+            <div class="paywarr-waffle paywarr-waffle-main"></div>
+            <div class="paywarr-waffle paywarr-waffle-small"></div>
         </div>
     </section>
 
